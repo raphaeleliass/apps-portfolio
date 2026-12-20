@@ -1,30 +1,39 @@
-import type { ProjectEditorial } from "@/lib/project-editorial";
+import type { Project } from "@/lib/project-data";
+
+const maximumDecisions = 3;
 
 export function ProjectFacts({
-  editorial,
-  includesSummary = false,
+  project,
+  includesDecisions = false,
 }: {
-  editorial: ProjectEditorial;
-  includesSummary?: boolean;
+  project: Project;
+  includesDecisions?: boolean;
 }) {
+  const { languages, topics } = project;
+  const decisions = includesDecisions
+    ? project.decisions.slice(0, maximumDecisions)
+    : [];
+  if (languages.length + topics.length + decisions.length === 0) return null;
   return (
     <dl className="project-facts">
-      {includesSummary && (
+      {languages.length > 0 && (
         <div>
-          <dt className="row-meta">O que faz</dt>
-          <dd>{editorial.summary}</dd>
+          <dt className="row-meta">Linguagens</dt>
+          <dd>{languages.join(", ")}</dd>
         </div>
       )}
-      {editorial.technologies.length > 0 && (
+      {topics.length > 0 && (
         <div>
-          <dt className="row-meta">Tecnologias</dt>
-          <dd>{editorial.technologies.join(", ")}</dd>
+          <dt className="row-meta">Tópicos</dt>
+          <dd>{topics.join(", ")}</dd>
         </div>
       )}
-      {editorial.decision && (
+      {decisions.length > 0 && (
         <div>
-          <dt className="row-meta">Decisão</dt>
-          <dd>{editorial.decision}</dd>
+          <dt className="row-meta">Decisões</dt>
+          {decisions.map((decision) => (
+            <dd key={decision}>{decision}</dd>
+          ))}
         </div>
       )}
     </dl>

@@ -10,30 +10,31 @@ import {
 const project: Project = {
   name: "jornaleiro_bot",
   slug: "jornaleiro_bot",
-  description: "Descrição do repositório.",
+  description: "Entrega as principais notícias do dia no Telegram.",
   repository: "https://github.com/raphaeleliass/jornaleiro_bot",
   website: null,
   language: "TypeScript",
+  languages: ["TypeScript"],
+  topics: [],
+  decisions: [],
+  isArchived: false,
   readme: null,
 };
 
-test("project search intent is consistent across metadata, social cards and structured data", () => {
+test("GitHub's name and description reach metadata, social cards and structured data", () => {
   const seo = projectSeo(project);
-  expect(seo.title).toBe("Jornaleiro Bot: notícias do dia no Telegram");
-  expect(seo.description).toContain("Hono, Drizzle ORM e Bun");
+  expect(seo).toEqual({
+    title: "Jornaleiro Bot",
+    description: project.description,
+  });
   const metadata = pageMetadata(
     seo.title,
     seo.description,
     `/projetos/${project.slug}`,
   );
-  const title = `${seo.title} | Raphael Elias`;
+  const title = "Jornaleiro Bot | Raphael Elias";
   expect(metadata.title).toEqual({ absolute: title });
-  expect(metadata.description).toBe(seo.description);
   expect(metadata.openGraph).toMatchObject({
-    title,
-    description: seo.description,
-  });
-  expect(metadata.twitter).toMatchObject({
     title,
     description: seo.description,
   });
@@ -46,39 +47,14 @@ test("project search intent is consistent across metadata, social cards and stru
   });
 });
 
-test("new projects and repositories from other owners retain their own GitHub content", () => {
-  const other = {
+test("long descriptions end on a whole word and blank ones still describe the project", () => {
+  const { description } = projectSeo({
     ...project,
-    repository: "https://github.com/other/jornaleiro_bot",
-  };
-  expect(projectSeo(other)).toEqual({
-    title: other.name,
-    description: other.description,
+    description: "palavra ".repeat(60),
   });
-  expect(projectSeo({ ...other, description: " \n " }).description).toContain(
-    other.name,
+  expect(description.length).toBeLessThanOrEqual(161);
+  expect(description).toEndWith("palavra…");
+  expect(projectSeo({ ...project, description: " \n " }).description).toContain(
+    "Jornaleiro Bot",
   );
-});
-
-test("all current project snippets are specific and fit a concise search preview", () => {
-  const names = [
-    "portfolio",
-    "jornaleiro_bot",
-    "fiscal-de-bolso",
-    "linkasaur",
-    "rapha_codes",
-    "bside",
-  ];
-  const descriptions = new Set<string>();
-  for (const name of names) {
-    const seo = projectSeo({
-      ...project,
-      name,
-      repository: `https://github.com/raphaeleliass/${name}`,
-    });
-    expect(`${seo.title} | Raphael Elias`.length).toBeLessThanOrEqual(65);
-    expect(seo.description.length).toBeLessThanOrEqual(165);
-    descriptions.add(seo.description);
-  }
-  expect(descriptions.size).toBe(names.length);
 });

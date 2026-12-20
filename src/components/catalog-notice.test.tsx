@@ -10,6 +10,10 @@ const project: Project = {
   repository: "https://github.com/raphaeleliass/novo-app",
   website: null,
   language: null,
+  languages: [],
+  topics: [],
+  decisions: [],
+  isArchived: false,
   readme: null,
 };
 

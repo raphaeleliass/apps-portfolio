@@ -3,6 +3,9 @@ import type { Project } from "./project-data";
 import { projectSeo } from "./project-seo";
 
 export const siteUrl = "https://apps.raphaelelias.dev";
+export const ownerName = "Raphael Elias";
+// Only used when the profile cannot be read from GitHub.
+export const githubProfileUrl = "https://github.com/raphaeleliass";
 export const siteName = "Apps de Raphael Elias";
 export const siteTitle = "Aplicativos e projetos de software | Raphael Elias";
 export const siteDescription =

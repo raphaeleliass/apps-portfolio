@@ -1,7 +1,6 @@
-import type { Catalog } from "@/lib/github";
+import type { Catalog } from "@/lib/project-data";
+import { githubProfileUrl } from "@/lib/site-metadata";
 import { ExternalLink } from "./external-link";
-
-const githubProfile = "https://github.com/raphaeleliass";
 
 const emptyCatalogMessages = {
   unconfigured: {
@@ -18,7 +17,10 @@ const emptyCatalogMessages = {
   },
 };
 
-export function CatalogNotice({ projects, status }: Catalog) {
+export function CatalogNotice({
+  projects,
+  status,
+}: Pick<Catalog, "projects" | "status">) {
   if (projects.length > 0)
     return status === "stale" ? (
       <p className="section-text">
@@ -36,7 +38,12 @@ export function CatalogNotice({ projects, status }: Catalog) {
       <h3>{message.title}</h3>
       <p>{message.text}</p>
       <div className="actions">
-        <ExternalLink className="button" href={githubProfile}>
+        {status === "unavailable" && (
+          <a className="button button-solid" href="/">
+            Tentar novamente
+          </a>
+        )}
+        <ExternalLink className="button" href={githubProfileUrl}>
           Explorar no GitHub
         </ExternalLink>
       </div>

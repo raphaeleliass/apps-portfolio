@@ -53,15 +53,28 @@ O workflow valida PRs e publica pushes na `master` após as verificações. Tamb
 
 `src/app` contém as páginas e a API; `src/components`, a interface; `src/lib`, a integração GitHub e os metadados. `/api/projects` expõe somente o catálogo público e retorna 503 quando indisponível.
 
-## Conteúdo editorial
+## Conteúdo vindo do GitHub
 
-`src/lib/project-editorial.ts` mantém nome, resumo, situação, tecnologias e uma decisão técnica por projeto. Registre apenas o que o repositório comprova; sem decisão cadastrada, a linha não aparece. Repositórios novos usam o nome, a descrição e a linguagem do GitHub.
+Nenhuma informação de projeto ou de contato fica escrita no código. Para mudar o site, mude o GitHub; a atualização aparece em até 15 minutos.
+
+| No site | No GitHub |
+| --- | --- |
+| Seleção e ordem dos projetos | Repositórios fixados no perfil |
+| Nome do projeto | Nome do repositório (`fiscal-de-bolso` vira "Fiscal de Bolso") |
+| Resumo, metadados e cartão social | Descrição do repositório |
+| Situação | Arquivado, com Website ("No ar") ou sem Website ("Código aberto") |
+| Linguagens | Linguagens com pelo menos 5% do código |
+| Tópicos | Topics do repositório |
+| Decisões | Lista na seção "Decisões técnicas" do README |
+| Nome e links de contato | Nome, site e redes sociais do perfil |
+
+Na página do projeto, as seções de instalação do README ficam recolhidas em "Como executar" e os diagramas Mermaid viram um link para o GitHub.
 
 O visual segue o sistema de raphaelelias.dev: faixas brancas e pretas, sem alternância de tema.
 
 ## SEO e indexação
 
-`src/lib/project-seo.ts` mantém títulos e resumos editoriais dos projetos atuais. Atualize-os quando o propósito de um aplicativo mudar. Novos repositórios usam automaticamente o nome e a descrição do GitHub. Os resumos aparecem nos metadados sociais e no JSON-LD.
+`src/lib/project-seo.ts` monta título e descrição com o nome e a descrição do repositório, limitada a cerca de 160 caracteres. Os mesmos textos aparecem nos metadados sociais e no JSON-LD.
 
 Após publicar, verifique a propriedade de domínio no [Google Search Console](https://search.google.com/search-console) usando o registro DNS fornecido pelo Google. Envie `https://apps.raphaelelias.dev/sitemap.xml` e inspecione a home e as páginas dos projetos para conferir o HTML rastreado e solicitar indexação. Acompanhe consultas, impressões, cliques e páginas indexadas para orientar as próximas melhorias de conteúdo.
 

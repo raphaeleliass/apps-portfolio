@@ -15,6 +15,10 @@ const project: Project = {
   repository: "https://github.com/raphaeleliass/escala",
   website: "https://escala.example.com/",
   language: "TypeScript",
+  languages: ["TypeScript"],
+  topics: [],
+  decisions: [],
+  isArchived: false,
   readme: null,
 };
 

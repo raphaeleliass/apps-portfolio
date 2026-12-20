@@ -58,7 +58,7 @@ test("separate catalog reads reuse the Next cache with a 15-minute revalidation"
   expect((await getCatalog()).projects[0].name).toBe("demo");
   expect(request).toHaveBeenCalledTimes(1);
   expect(cacheOptions).toEqual([{ revalidate: 900 }, { revalidate: 900 }]);
-  expect([...nextEntries.keys()]).toEqual(["github-catalog-v1:example"]);
+  expect([...nextEntries.keys()]).toEqual(["github-catalog-v2:example"]);
   expect(JSON.stringify([...nextEntries.values()])).not.toContain("test-token");
 });
 
@@ -73,10 +73,18 @@ test("invalid GitHub responses are retried rather than cached", async () => {
 });
 
 test("stale Next data remains marked stale and cannot outlive 24 hours", async () => {
-  const key = "github-catalog-v1:example";
-  nextEntries.set(key, { projects: [], savedAt: Date.now() - 901_000 });
+  const key = "github-catalog-v2:example";
+  nextEntries.set(key, {
+    profile: null,
+    projects: [],
+    savedAt: Date.now() - 901_000,
+  });
   expect((await getCatalog()).status).toBe("stale");
-  nextEntries.set(key, { projects: [], savedAt: Date.now() - 86_400_001 });
+  nextEntries.set(key, {
+    profile: null,
+    projects: [],
+    savedAt: Date.now() - 86_400_001,
+  });
   expect((await getCatalog()).status).toBe("unavailable");
   expect(request).not.toHaveBeenCalled();
 });

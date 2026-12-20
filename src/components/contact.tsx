@@ -1,44 +1,25 @@
 import { ArrowUp } from "lucide-react";
+import type { Profile } from "@/lib/project-data";
+import { githubProfileUrl, ownerName } from "@/lib/site-metadata";
 import { MotionArrow } from "./motion-arrow";
 
-const contactEmail = "raphaeleliass@outlook.com";
-
-const contactPaths = [
-  {
-    label: "Contratar para o time",
-    detail: "Currículo no LinkedIn",
-    href: "https://linkedin.com/in/raphaeleliass",
-  },
-  {
-    label: "Trajetória e artigos",
-    detail: "raphaelelias.dev",
-    href: "https://raphaelelias.dev",
-  },
-  {
-    label: "Código no GitHub",
-    detail: "raphaeleliass",
-    href: "https://github.com/raphaeleliass",
-  },
-];
-
 // Sits inside an ink band: the page always closes on ink.
-export function Contact() {
+// Links come from the GitHub profile; GitHub itself is the way in when it cannot be read.
+export function Contact({ profile }: { profile: Profile | null }) {
+  const links = profile?.links ?? [
+    { label: "GitHub", detail: ownerName, url: githubProfileUrl },
+  ];
   return (
     <section id="contato" className="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" data-reveal>
         Vamos conversar?
       </h2>
-      <p data-reveal>
-        <a className="contact-email" href={`mailto:${contactEmail}`}>
-          {contactEmail}
-        </a>
-      </p>
       <ul className="link-rows">
-        {contactPaths.map((path) => (
-          <li key={path.href} data-reveal>
-            <a href={path.href} target="_blank" rel="noopener noreferrer">
-              <span className="row-title">{path.label}</span>
-              <span className="row-meta">{path.detail}</span>
+        {links.map((link) => (
+          <li key={link.url} data-reveal>
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              <span className="row-title">{link.label}</span>
+              <span className="row-meta">{link.detail}</span>
               <MotionArrow />
               <span className="sr-only"> (nova aba)</span>
             </a>
@@ -46,7 +27,7 @@ export function Contact() {
         ))}
       </ul>
       <footer className="site-footer">
-        <span>Raphael Elias</span>
+        <span>{profile?.name ?? ownerName}</span>
         <a href="#conteudo">
           Voltar ao início <ArrowUp size={14} aria-hidden="true" />
         </a>

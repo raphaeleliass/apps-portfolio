@@ -11,7 +11,7 @@ import { ProjectReadme } from "@/components/project-readme";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { StructuredData } from "@/components/structured-data";
 import { getCatalog } from "@/lib/github";
-import { projectAnchor, projectEditorial } from "@/lib/project-editorial";
+import { projectAnchor, projectDisplayName } from "@/lib/project-data";
 import { projectSeo } from "@/lib/project-seo";
 import { pageMetadata, projectStructuredData } from "@/lib/site-metadata";
 
@@ -43,17 +43,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   await connection();
   const { slug } = await params;
-  const { projects, status } = await getCatalog();
+  const { profile, projects, status } = await getCatalog();
   if (status === "unavailable" || status === "unconfigured")
     return (
       <MessagePage
         title="Projeto indisponível no momento."
         text="Não foi possível consultar o catálogo. Tente novamente em breve."
+        action={
+          <a
+            className="button button-solid"
+            href={`/projetos/${encodeURIComponent(slug)}`}
+          >
+            Tentar novamente
+          </a>
+        }
       />
     );
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
-  const editorial = projectEditorial(project);
   return (
     <main id="conteudo">
       <StructuredData data={projectStructuredData(project)} />
@@ -61,8 +68,8 @@ export default async function ProjectPage({ params }: Props) {
         <Link className="back" href={`/#${projectAnchor(project)}`}>
           <ArrowLeft size={16} aria-hidden="true" /> Todos os projetos
         </Link>
-        <h1>{editorial.name}</h1>
-        <p className="section-text">{editorial.summary}</p>
+        <h1>{projectDisplayName(project)}</h1>
+        <p className="section-text">{project.description}</p>
         <div className="actions">
           {project.website && (
             <ExternalLink
@@ -76,12 +83,12 @@ export default async function ProjectPage({ params }: Props) {
             Ver código
           </ExternalLink>
         </div>
-        <ProjectFacts editorial={editorial} />
+        <ProjectFacts project={project} />
         {project.readme ? (
           <section className="readme" aria-labelledby="readme-title">
-            <h2 id="readme-title">Sobre o projeto</h2>
+            <h2 id="readme-title">README</h2>
             <p className="section-text">
-              Este é o README do repositório.{" "}
+              Este texto vem do repositório.{" "}
               <a
                 href={`${project.repository}#readme`}
                 target="_blank"
@@ -103,7 +110,7 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </article>
       <div className="band band-ink">
-        <Contact />
+        <Contact profile={profile} />
       </div>
       <ScrollReveal />
     </main>

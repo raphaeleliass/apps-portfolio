@@ -21,6 +21,8 @@ const editorialByRepository: Record<string, EditorialEntry> = {
     name: "Portfólio",
     summary: "Meu site pessoal, com trajetória, projetos e artigos do blog.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    decision:
+      "Se a API do blog falhar, a página continua no ar e a seção de artigos mantém o link para o blog.",
   },
   "https://github.com/raphaeleliass/jornaleiro_bot": {
     name: "Jornaleiro Bot",

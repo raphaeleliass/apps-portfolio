@@ -4,7 +4,7 @@ Hub dos aplicativos e projetos públicos de Raphael Elias, com Next.js e Cloudfl
 
 ## Funcionalidades
 
-Catálogo de repositórios públicos fixados no GitHub, detalhes com README em Markdown, temas claro e escuro e interface responsiva. Publicação com Next.js, OpenNext e Cloudflare Workers.
+Catálogo de repositórios públicos fixados no GitHub, projetos que se abrem na própria lista, detalhes com README em Markdown e interface responsiva. Publicação com Next.js, OpenNext e Cloudflare Workers.
 
 ## Pré-requisitos
 
@@ -53,9 +53,15 @@ O workflow valida PRs e publica pushes na `master` após as verificações. Tamb
 
 `src/app` contém as páginas e a API; `src/components`, a interface; `src/lib`, a integração GitHub e os metadados. `/api/projects` expõe somente o catálogo público e retorna 503 quando indisponível.
 
+## Conteúdo editorial
+
+`src/lib/project-editorial.ts` mantém nome, resumo, situação, tecnologias e uma decisão técnica por projeto. Registre apenas o que o repositório comprova; sem decisão cadastrada, a linha não aparece. Repositórios novos usam o nome, a descrição e a linguagem do GitHub.
+
+O visual segue o sistema de raphaelelias.dev: faixas brancas e pretas, sem alternância de tema.
+
 ## SEO e indexação
 
-`src/lib/project-seo.ts` mantém títulos e resumos editoriais dos projetos atuais. Atualize-os quando o propósito de um aplicativo mudar. Novos repositórios usam automaticamente o nome e a descrição do GitHub. Os resumos aparecem na home, nos detalhes, nos metadados sociais e no JSON-LD.
+`src/lib/project-seo.ts` mantém títulos e resumos editoriais dos projetos atuais. Atualize-os quando o propósito de um aplicativo mudar. Novos repositórios usam automaticamente o nome e a descrição do GitHub. Os resumos aparecem nos metadados sociais e no JSON-LD.
 
 Após publicar, verifique a propriedade de domínio no [Google Search Console](https://search.google.com/search-console) usando o registro DNS fornecido pelo Google. Envie `https://apps.raphaelelias.dev/sitemap.xml` e inspecione a home e as páginas dos projetos para conferir o HTML rastreado e solicitar indexação. Acompanhe consultas, impressões, cliques e páginas indexadas para orientar as próximas melhorias de conteúdo.
 

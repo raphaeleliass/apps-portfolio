@@ -15,7 +15,7 @@
     "tests"
   ],
   "content": {
-    "features": "Catálogo de repositórios públicos fixados no GitHub, detalhes com README em Markdown, temas claro e escuro e interface responsiva. Publicação com Next.js, OpenNext e Cloudflare Workers.",
+    "features": "Catálogo de repositórios públicos fixados no GitHub, projetos que se abrem na própria lista, detalhes com README em Markdown e interface responsiva. Publicação com Next.js, OpenNext e Cloudflare Workers.",
     "prerequisites": "Node.js 22, Bun 1.4.2 e uma credencial GitHub de leitura para consultas GraphQL. Para publicar: conta Cloudflare e Wrangler autenticado.",
     "installation": "```sh\nbun install --frozen-lockfile\ncp .dev.vars.example .dev.vars\n```",
     "configuration": "Preencha `GITHUB_TOKEN` no arquivo local `.dev.vars` e ajuste `GITHUB_USERNAME` se necessário. Nunca versione credenciais nem use `NEXT_PUBLIC_*` para tokens. Sem token, o catálogo apresenta um estado de configuração pendente.\n\nEm produção, configure o token no Worker:\n\n```sh\nbunx wrangler secret put GITHUB_TOKEN\n```\n\nNo environment `production` do GitHub Actions, cadastre `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`. O token Cloudflare precisa de permissão para publicar Workers na conta de destino; ele é independente do token GitHub da aplicação.\n\nPara acessar o servidor de desenvolvimento por Tailscale ou outro hostname, crie `.env.local` com `NEXT_DEV_ALLOWED_ORIGINS=seu-hostname`. Para vários hosts, separe os nomes por vírgula, sem espaços, protocolo ou porta. Esse arquivo é local e ignorado pelo Git.",

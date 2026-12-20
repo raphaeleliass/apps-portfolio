@@ -323,6 +323,7 @@ details[open] .row-toggle path:last-child {
 .band .contact h2,
 .project-intro h1 {
   font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.04em;
   font-variation-settings: "wdth" 85;
@@ -395,7 +396,7 @@ details[open] .row-toggle path:last-child {
   letter-spacing: -0.02em;
   font-variation-settings: normal;
 }
-/* Reading text keeps the 58ch measure in practice; code and tables may run wider. */
+/* Reading text holds about 70 characters per line; code and tables may run wider. */
 .markdown-body > :is(p, ul, ol, blockquote) {
   max-width: 34rem;
 }

@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif, Inter, Manrope } from "next/font/google";
-import { MotionArrow } from "@/components/motion-arrow";
-import { MotionLink } from "@/components/motion-link";
-import { SiteMotion } from "@/components/site-motion";
-import { ThemeSelect } from "@/components/theme-select";
+import { Archivo, Bricolage_Grotesque, Onest } from "next/font/google";
+import { SiteHeader } from "@/components/site-header";
 import {
   siteDescription,
   siteName,
@@ -12,24 +9,19 @@ import {
 } from "@/lib/site-metadata";
 import "./tailwind.css";
 import "./globals.css";
-const sans = Geist({ variable: "--font-sans", subsets: ["latin"] });
-const appNames = Manrope({
-  variable: "--font-app-name",
+// Three sans voices: display for titles, text for reading, a narrow label face for metadata.
+const displayFont = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: "600",
-  display: "swap",
+  axes: ["opsz", "wdth"],
 });
-const copy = Inter({
-  variable: "--font-copy",
+const textFont = Onest({ variable: "--font-text", subsets: ["latin"] });
+const labelFont = Archivo({
+  variable: "--font-label",
   subsets: ["latin"],
-  display: "swap",
+  axes: ["wdth"],
 });
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
@@ -51,10 +43,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f9f8f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: "#ffffff",
 };
 export default function RootLayout({
   children,
@@ -63,9 +52,9 @@ export default function RootLayout({
 }) {
   return (
     <html
-      suppressHydrationWarning
       lang="pt-BR"
-      className={`${sans.variable} ${serif.variable} ${appNames.variable} ${copy.variable}`}
+      data-scroll-behavior="smooth"
+      className={`${displayFont.variable} ${textFont.variable} ${labelFont.variable}`}
     >
       <body>
         <script
@@ -98,35 +87,8 @@ export default function RootLayout({
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>
-        <SiteMotion>
-          <header>
-            <MotionLink className="brand" href="/">
-              Raphael Elias
-            </MotionLink>
-            <nav aria-label="Navegação principal">
-              <a
-                className="icon-link"
-                href="https://github.com/raphaeleliass"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub <MotionArrow size={14} />
-              </a>
-              <ThemeSelect />
-            </nav>
-          </header>
-          {children}
-          <footer>
-            <a
-              href="https://raphaelelias.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              raphaelelias.dev
-            </a>
-            <span>Raphael Elias</span>
-          </footer>
-        </SiteMotion>
+        <SiteHeader />
+        {children}
       </body>
     </html>
   );

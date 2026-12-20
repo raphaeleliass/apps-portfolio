@@ -88,7 +88,7 @@ export function pageMetadata(
       url: `${siteUrl}/social-preview.png`,
       width: 1200,
       height: 630,
-      alt: "Apps em destaque — uma seleção do que Raphael Elias constrói.",
+      alt: "Apps, o catálogo de aplicativos desenvolvidos por Raphael Elias",
     },
   ];
   return {

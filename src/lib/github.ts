@@ -4,7 +4,7 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { type Project, parseProjects } from "./project-data";
 
-type Catalog = {
+export type Catalog = {
   projects: Project[];
   status: "ready" | "stale" | "unconfigured" | "unavailable";
 };

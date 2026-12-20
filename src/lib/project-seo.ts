@@ -12,6 +12,11 @@ const summaries: Record<string, { title: string; description: string }> = {
     description:
       "Receba as principais notícias do dia no Telegram com o Jornaleiro Bot. Conheça o projeto, desenvolvido com Hono, Drizzle ORM e Bun, e veja o código no GitHub.",
   },
+  "https://github.com/raphaeleliass/fiscal-de-bolso": {
+    title: "Fiscal de Bolso: despesas pelo Telegram",
+    description:
+      "Controle despesas pessoais pelo Telegram, com registro por texto e áudio e painel web. Conheça as decisões técnicas do Fiscal de Bolso e veja o código no GitHub.",
+  },
   "https://github.com/raphaeleliass/linkasaur": {
     title: "Linkasaur: organize e compartilhe seus links",
     description:

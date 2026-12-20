@@ -64,6 +64,7 @@ test("all current project snippets are specific and fit a concise search preview
   const names = [
     "portfolio",
     "jornaleiro_bot",
+    "fiscal-de-bolso",
     "linkasaur",
     "rapha_codes",
     "bside",

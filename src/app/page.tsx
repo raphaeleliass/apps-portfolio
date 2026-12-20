@@ -10,7 +10,6 @@ import { getCatalog } from "@/lib/github";
 import {
   catalogStructuredData,
   githubProfileUrl,
-  ownerName,
   pageMetadata,
   siteDescription,
   siteTitle,
@@ -26,7 +25,6 @@ export default async function Home() {
     projects.findIndex((project) => project.decisions.length > 0),
     0,
   );
-  const profileSite = profile?.links.find((link) => link.label === "Site");
   const hasCatalog = status === "ready" || status === "stale";
   return (
     <main id="conteudo">
@@ -39,16 +37,8 @@ export default async function Home() {
         </h1>
         <div className="hero-summary">
           <p>
-            Aplicativos desenvolvidos por{" "}
-            <a
-              href={profileSite?.url ?? githubProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {profile?.name ?? ownerName}
-              <span className="sr-only"> (nova aba)</span>
-            </a>
-            . Abra um projeto para ver como foi feito.
+            Abra um projeto para ver as tecnologias, o código e o app
+            funcionando.
           </p>
           <div className="actions">
             <ExternalLink

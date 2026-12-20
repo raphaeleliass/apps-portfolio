@@ -112,6 +112,7 @@ a {
   position: fixed;
   inset: 0 0 auto;
   z-index: 20;
+  container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -157,6 +158,18 @@ a {
   font-weight: 700;
   letter-spacing: -0.04em;
 }
+.wordmark-initials {
+  display: none;
+}
+/* Initials take over when enlarged text leaves no room for the name. */
+@container (max-width: 16.5rem) {
+  .wordmark-name {
+    display: none;
+  }
+  .wordmark-initials {
+    display: inline;
+  }
+}
 
 /* Opening */
 .hero {
@@ -190,12 +203,6 @@ a {
   max-width: 44ch;
   color: var(--secondary-text);
   font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
-}
-
-.hero-summary p a {
-  color: var(--foreground);
-  text-decoration: underline 1px;
-  text-underline-offset: 5px;
 }
 
 .actions {

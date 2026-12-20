@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Bricolage_Grotesque, Onest } from "next/font/google";
+import { connection } from "next/server";
 import { SiteHeader } from "@/components/site-header";
+import { getCatalog } from "@/lib/github";
 import {
+  ownerName,
   siteDescription,
   siteName,
   siteTitle,
@@ -45,11 +48,13 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: "#ffffff",
 };
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await connection();
+  const { profile } = await getCatalog();
   return (
     <html
       lang="pt-BR"
@@ -87,7 +92,7 @@ export default function RootLayout({
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>
-        <SiteHeader />
+        <SiteHeader ownerName={profile?.name ?? ownerName} />
         {children}
       </body>
     </html>

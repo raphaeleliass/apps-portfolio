@@ -8,7 +8,11 @@ import { useEffect, useRef } from "react";
 const headerMidlinePx = 32;
 
 // The header takes the ground of the band beneath it. Before this runs, CSS blends it by difference.
-export function SiteHeader() {
+export function SiteHeader({ ownerName }: { ownerName: string }) {
+  const initials = ownerName
+    .split(/\s+/)
+    .map((word) => word.charAt(0))
+    .join("");
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
@@ -49,8 +53,9 @@ export function SiteHeader() {
 
   return (
     <header className="site-header" ref={headerRef}>
-      <Link className="wordmark" href="/" aria-label="Raphael Elias, início">
-        RE
+      <Link className="wordmark" href="/" aria-label={`${ownerName}, início`}>
+        <span className="wordmark-name">{ownerName}</span>
+        <span className="wordmark-initials">{initials}</span>
       </Link>
       <nav aria-label="Navegação principal">
         <Link href="/#projetos">Projetos</Link>

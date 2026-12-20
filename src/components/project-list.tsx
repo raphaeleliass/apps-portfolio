@@ -3,7 +3,8 @@
 import { type MouseEvent, type ReactNode, useEffect } from "react";
 
 function openLinkedProject() {
-  const anchor = decodeURIComponent(window.location.hash.slice(1));
+  // Slugs are plain ASCII, so the hash needs no decoding, which would throw on a malformed link.
+  const anchor = window.location.hash.slice(1);
   const project = document.getElementById(anchor)?.closest("details");
   if (!project) return;
   project.open = true;

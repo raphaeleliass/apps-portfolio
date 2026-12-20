@@ -15,10 +15,10 @@
     "deploy": "bun run build:worker && opennextjs-cloudflare deploy"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "^1.20.15",
+    "@opennextjs/cloudflare": "^1.20.20",
     "lucide-react": "^1.66.0",
     "motion": "^15.0.3",
-    "next": "16.4.3",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-markdown": "^10.1.0",
